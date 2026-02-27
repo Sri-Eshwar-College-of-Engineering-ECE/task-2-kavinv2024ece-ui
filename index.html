@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Learning Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="login-container" id="loginPage">
+    <h2>Welcome Back</h2>
+    <p>Select your role</p>
+
+    <select id="role">
+        <option value="admin">Admin</option>
+        <option value="instructor">Instructor</option>
+        <option value="student">Student</option>
+    </select>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+</div>
+
+<div class="dashboard hidden" id="dashboard">
+
+    <div class="sidebar">
+        <h3 id="roleTitle"></h3>
+        <button onclick="showSection('home')">🏠 Home</button>
+        <button onclick="showSection('courses')">📚 Courses</button>
+        <button onclick="logout()">🚪 Logout</button>
+    </div>
+
+    <div class="content">
+
+        <div id="homeSection">
+            <h2>Dashboard Overview</h2>
+            <div class="card-grid">
+                <div class="info-card">
+                    <h3>Total Courses</h3>
+                    <p id="courseCount"></p>
+                </div>
+                <div class="info-card">
+                    <h3>Role</h3>
+                    <p id="roleDisplay"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="coursesSection" class="hidden">
+            <h2>Available Courses</h2>
+
+            <div id="adminControls" class="hidden">
+                <input type="text" id="newCourse" placeholder="New Course Name">
+                <button onclick="addCourse()">Add Course</button>
+            </div>
+
+            <div id="courseList" class="course-grid"></div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
